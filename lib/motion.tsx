@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useInView, useMotionValue, useSpring, useReducedMotion } from "motion/react";
-import { useEffect, useRef, ReactNode } from "react";
+import { motion, useInView, useReducedMotion } from "motion/react";
+import { useRef, ReactNode } from "react";
+import { useCountUp } from "./use-count-up";
 
 /* Scroll-reveal: fade + rise when the element enters the viewport */
 export function Reveal({
@@ -55,24 +56,8 @@ export function StaggerItem({ children, className = "", y = 20 }: { children: Re
 export function CountUp({
   to, decimals = 0, prefix = "", suffix = "", className = "",
 }: { to: number; decimals?: number; prefix?: string; suffix?: string; className?: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
-  const reduce = useReducedMotion();
-  const mv = useMotionValue(0);
-  const spring = useSpring(mv, { duration: 1.6, bounce: 0 });
-
-  useEffect(() => {
-    if (inView) mv.set(reduce ? to : to);
-  }, [inView, to, mv, reduce]);
-
-  useEffect(() => {
-    if (reduce) { if (ref.current) ref.current.textContent = prefix + fmt(to, decimals) + suffix; return; }
-    return spring.on("change", (v) => {
-      if (ref.current) ref.current.textContent = prefix + fmt(v, decimals) + suffix;
-    });
-  }, [spring, decimals, prefix, suffix, reduce, to]);
-
-  return <span ref={ref} className={className}>{prefix + fmt(0, decimals) + suffix}</span>;
+  const { ref, value } = useCountUp<HTMLSpanElement>(to, { duration: 1600 });
+  return <span ref={ref} className={className}>{prefix + fmt(value, decimals) + suffix}</span>;
 }
 
 function fmt(v: number, d: number) {
