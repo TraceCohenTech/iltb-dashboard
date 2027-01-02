@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     title: "ILTB Decoded — Ten Years of Invest Like the Best",
     description:
       "476 episodes of Invest Like the Best, decoded into analytics, wisdom, and the kindness wall.",
-    images: ["/iltb/og.png"],
+    images: [{ url: "/iltb/og.png?v=2", width: 1200, height: 630, alt: "Invest Like the Best, ten years decoded: 476 conversations. Drawing of a sound wave." }],
   },
 };
 
